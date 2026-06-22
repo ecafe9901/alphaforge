@@ -1,0 +1,35 @@
+# AlphaForge Configuration
+# Environment variables can be substituted via ${VAR_NAME}
+
+project:
+  name: "alphaforge_demo"
+  base_currency: "CNY"
+
+data:
+  default_source: "akshare"
+  local_path: "./data"
+  format: "parquet"
+  update_after_close: true
+  sources:
+    akshare:
+      enabled: true
+    tushare:
+      enabled: false
+      token: "${TUSHARE_TOKEN}"
+
+factors:
+  cache_enabled: true
+  cache_format: "feather"
+  neutralization:
+    industry: true
+    market_cap: true
+
+backtest:
+  default_mode: "vectorized"
+  cost_model:
+    commission_rate: 0.00025
+    min_commission: 5.0
+    stamp_duty_rate: 0.0005
+    transfer_fee_rate: 0.00001
+    slippage: 0.001
+  benchmark: "000300.SH"
